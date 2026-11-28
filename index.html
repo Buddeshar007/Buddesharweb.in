@@ -1,69 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buddeshar Majhi | Developer & AI Engineer</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buddeshar Majhi | Buddeshar Developer - Top Technical Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0f172a;color:white;text-align:center;padding:20px}
-.card{max-width:600px;margin:30px auto;background:#1e293b;padding:30px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:4px solid #38bdf8;margin-bottom:15px}
-h1{font-size:28px} .role{color:#38bdf8;font-weight:700;margin:8px 0}
-.badge{background:#22c55e;padding:6px 14px;border-radius:20px;font-size:13px;display:inline-block;margin:10px 0}
-.box{background:#0f172a;padding:15px;border-radius:12px;margin:15px 0;text-align:left}
-.stats{display:flex;justify-content:space-around;margin:15px 0}
-.stats b{font-size:22px;color:#38bdf8;display:block}
-.btn{display:block;background:#38bdf8;color:#000;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin:10px 0}
-.btn2{background:white}
-small{color:#94a3b8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:#010108;color:#fff;font-family:'Manrope',sans-serif;overflow-x:hidden;
+background-image:radial-gradient(1200px 600px at 10% -5%, rgba(99,102,241,.5), transparent 60%),radial-gradient(900px 600px at 90% 5%, rgba(6,182,212,.4), transparent 60%),radial-gradient(1000px 700px at 50% 110%, rgba(219,39,119,.3), transparent 60%),linear-gradient(180deg,#010108,#070715 45%,#0a0a1c)}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.7}
+#cursor{position:fixed;width:26px;height:26px;border:1.5px solid #a78bfa;border-radius:50%;pointer-events:none;z-index:999;box-shadow:0 0 25px #a78bfa}
+#cursor-dot{position:fixed;width:6px;height:6px;background:#fff;border-radius:50%;pointer-events:none;z-index:999}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatY2{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shine{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pulse{0%,100%{box-shadow:0 0 15px rgba(167,139,250,.4)}50%{box-shadow:0 0 40px rgba(167,139,250,.9)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes borderGlow{0%,100%{border-color:rgba(167,139,250,.3)}50%{border-color:rgba(34,211,238,.7)}}
+
+/* NAV */
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1180px,94%);display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:100px;backdrop-filter:blur(25px);z-index:100;animation:floatY 5s ease-in-out infinite}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.5px;text-transform:uppercase}
+.logo span{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;font-size:22px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.links{display:flex;gap:20px;font-size:13.5px;font-weight:600;color:#cbd5e1}.nav-btn{background:#fff;color:#000;padding:10px 20px;border-radius:100px;font-weight:800;font-family:'Sora',sans-serif;font-size:13px;animation:pulse 3s infinite}
+
+/* HERO NEW LAYOUT */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;padding:140px 20px 20px;max-width:1180px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 15px;border-radius:100px;font-size:12.5px;font-weight:700;background:linear-gradient(135deg, rgba(34,197,94,.18), rgba(255,255,255,.05));border:1px solid rgba(52,211,153,.35)}
+.dot{width:8px;height:8px;background:#34d399;border-radius:50%;box-shadow:0 0 0 5px rgba(52,211,153,.25)}
+.expert-tag{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;background:#111827;border:1px solid rgba(167,139,250,.5);color:#c4b5fd}
+.name-big{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(50px,7vw,84px);line-height:.92;letter-spacing:-3px;margin:12px 0 6px}
+.name-big span{background:linear-gradient(90deg,#ddd6fe,#a78bfa,#67e8f9,#ddd6fe);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+.role{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(23px,3.2vw,34px);letter-spacing:-1px;background:linear-gradient(90deg,#c4b5fd,#67e8f9,#86efac,#fde68a);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+.stylish{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#e2e8f0;margin-top:10px}
+.location{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.loc{padding:7px 13px;border-radius:100px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}.loc.hot{background:linear-gradient(135deg,#4f46e5,#be185d);border:none}
+.hero p{color:#cbd5e1;font-size:15px;margin-top:12px;line-height:1.65;font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.pill{padding:7px 13px;border-radius:100px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);font-size:12px;font-weight:600}.pill.hot{background:linear-gradient(135deg,#4f46e5,#be185d);border:none}
+.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.btn1{background:#fff;color:#000;padding:14px 26px;border-radius:100px;font-weight:800;font-family:'Sora',sans-serif;font-size:13px}.btn2{padding:14px 26px;border-radius:100px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);font-weight:700}.btn3{padding:14px 26px;border-radius:100px;background:linear-gradient(135deg,#4f46e5,#0891b2,#be185d);font-weight:800;font-family:'Sora',sans-serif;font-size:13px;animation:pulse 3s infinite}
+
+/* TERMINAL - EXPERT PROOF */
+.terminal{margin-top:20px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#0b0b1a,#111127);border:1px solid rgba(167,139,250,.3);box-shadow:0 25px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.15);animation:floatY 5s ease-in-out infinite}
+.term-head{display:flex;gap:7px;padding:11px 14px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1)}
+.t-dot{width:11px;height:11px;border-radius:50%}.term-body{padding:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;color:#a5b4fc}
+.term-body .green{color:#4ade80}.term-body .yellow{color:#facc15}.term-body .cyan{color:#67e8f9}.cursor-blink{display:inline-block;width:8px;height:14px;background:#a78bfa;vertical-align:middle;animation:blink 1s infinite}
+
+/* PHOTO + STACK */
+.photo-wrap{position:relative;width:min(360px,90%);margin:0 auto;animation:floatY2 4.5s ease-in-out infinite}
+.photo-box{width:100%;aspect-ratio:1;border-radius:28px;padding:5px;background:linear-gradient(145deg,#fff,#4f46e5 30%,#0891b2 60%,#be185d);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(79,70,229,.5);animation:borderGlow 3s infinite}
+.photo-box img{width:100%;height:100%;object-fit:cover;border-radius:22px;border:4px solid #0b0b16;display:block;filter:contrast(1.08) saturate(1.12)}
+.photo-badge{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:9px 18px;border-radius:100px;font-weight:800;font-family:'Sora',sans-serif;font-size:12.5px;white-space:nowrap}
+.photo-badge2{position:absolute;top:-10px;right:-2px;background:#111827;border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:100px;font-size:11px;font-weight:700}
+.stack-box{margin-top:18px;padding:16px;border-radius:18px;background:linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14)}
+.stack-box b{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.5px}
+.stack-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.stack-row span{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 11px;border-radius:100px;background:#0f172a;border:1px solid rgba(255,255,255,.15)}
+
+/* TICKER */
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:13px 0;margin:14px 0}
+.ticker-track{display:inline-flex;animation:marquee 20s linear infinite}
+.ticker span{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4);padding:0 10px}
+.ticker span b{color:#fff;-webkit-text-stroke:0}
+
+/* SECTIONS */
+section{padding:52px 20px;max-width:1180px;margin:0 auto}.label{color:#c4b5fd;font-size:11.5px;letter-spacing:3px;font-weight:700;font-family:'Sora',sans-serif}
+h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);margin:10px 0;line-height:1.05;letter-spacing:-1.2px}
+h2 i{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:#c4b5fd}
+.sub{color:#94a3b8;max-width:780px;line-height:1.6;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:22px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
+.card{border-radius:24px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px rgba(0,0,0,.4);animation:floatY 5s ease-in-out infinite;transition:.3s}
+.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.6s}.card:hover{transform:translateY(-8px) scale(1.01)!important}
+.card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:17.5px;margin:10px 0 6px}.card p{color:#94a3b8;font-size:13.5px;line-height:1.6}
+.tag{display:inline-block;padding:5px 11px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);font-size:11.5px;margin:4px 4px 0 0;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stat{flex:1;min-width:110px;padding:13px;border-radius:16px;text-align:center;background:linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);animation:floatY 4s ease-in-out infinite}.stat b{font-family:'Sora',sans-serif;font-weight:800;font-size:21px}.stat span{color:#94a3b8;font-size:11px;font-weight:600}
+.timeline{border-left:2px solid #4f46e5;padding-left:22px;margin-top:24px}.t-item{margin-bottom:24px;position:relative}.t-item:before{content:"";width:12px;height:12px;background:#c4b5fd;border-radius:50%;position:absolute;left:-29px;top:6px;box-shadow:0 0 0 6px rgba(79,70,229,.25)}.t-item b{font-family:'Sora',sans-serif;font-size:15.5px}.t-item p{color:#94a3b8;font-size:13.5px;margin-top:5px}
+.contact{border-radius:28px;padding:44px 22px;text-align:center;background:linear-gradient(135deg,#312e81,#4f46e5,#0891b2,#be185d);background-size:200% 200%;animation:shine 8s linear infinite}
+footer{text-align:center;padding:24px;color:#64748b;font-size:12.5px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center}.location,.pills,.btns{justify-content:center}.grid,.grid2{grid-template-columns:1fr}.links{display:none}#cursor,#cursor-dot{display:none}*{cursor:auto!important}}
 </style>
 </head>
 <body>
-<div class="card">
-  <img src="photo.jpg" alt="Buddeshar Majhi">
-  <h1 data-auto="name">Buddeshar Majhi</h1>
-  <p class="role" data-auto="role">Developer & AI Engineer</p>
-  <p data-auto="location">📍 Jamshedpur, Jharkhand, India</p>
-  <div class="badge" data-auto="status">Open to Work • Immediate Joiner</div>
-  <div class="box">
-    <b>🚀 Latest:</b> <span data-auto="latest">Selected as Google Student Ambassador 🚀</span><br><br>
-    <b>💡 About:</b> <span data-auto="bio">I build AI systems that save time and solve real business problems.</span><br><br>
-    <b>📌 Headline:</b> <span data-auto="headline">B.Tech CSE @ RVSCET JSR | Google Student Ambassador @ Google</span>
-  </div>
-  <div class="stats">
-    <div><b data-auto="followers">678</b><small>Followers</small></div>
-    <div><b data-auto="connections">500+</b><small>Connections</small></div>
-    <div><b data-auto="dsa">350+</b><small>DSA</small></div>
-    <div><b data-auto="certs">13+</b><small>Certs</small></div>
-  </div>
-  <a class="btn" data-auto="linkedin" href="https://www.linkedin.com/in/buddeshar" target="_blank">Connect on LinkedIn ↗</a>
-  <a class="btn btn2" data-auto="email" href="mailto:buddesharmajhi@gmail.com">📧 Email Me</a>
-  <p style="margin-top:15px"><small data-auto="updated">Last Updated: 28 Nov 2026</small></p>
+<div id="cursor"></div><div id="cursor-dot"></div><canvas id="bg"></canvas>
+<nav><div class="logo">Buddeshar <span>Developer</span></div><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#cert">Certificates</a></div><a class="nav-btn" href="https://www.linkedin.com/in/buddeshar">LinkedIn ↗</a></nav>
+
+<div class="hero">
+<div>
+<div class="badge"><span class="dot"></span> Available Now • Top Technical Expert • Immediate Joiner</div>
+<div class="expert-tag">> SENIOR-LEVEL SKILLS • PRODUCTION-READY • EXPERT</div>
+<h1 class="name-big">Buddeshar<br><span>Majhi</span></h1>
+<div class="role">Developer & AI Engineer</div>
+<div class="stylish">Building <span style="color:#c4b5fd">intelligent systems</span> that actually work.</div>
+<div class="location"><span class="loc hot">📍 Jamshedpur, Jharkhand, India</span><span class="loc">🎓 B.Tech CSE @ RVSCET JSR</span><span class="loc">⭐ Google Student Ambassador</span></div>
+<p><b style="color:#fff">B.Tech CSE @ RVSCET JSR | Google Student Ambassador @ Google</b><br>I don't just write code — I build AI systems that save time and solve real business problems.</p>
+<div class="pills"><span class="pill hot">🤖 Agentic AI</span><span class="pill hot">✨ GenAI</span><span class="pill">RAG</span><span class="pill">LangGraph</span><span class="pill">UiPath RPA</span><span class="pill">Java / Python</span><span class="pill">DSA</span></div>
+<div class="btns"><a class="btn1" href="#work">View My Work ↓</a><a class="btn2" href="https://www.linkedin.com/in/buddeshar">LinkedIn ↗</a><a class="btn3" href="mailto:buddesharmajhi@gmail.com">Hire Me →</a></div>
+
+<!-- TERMINAL - EXPERT PROOF -->
+<div class="terminal">
+<div class="term-head"><span class="t-dot" style="background:#ff5f57"></span><span class="t-dot" style="background:#febc2e"></span><span class="t-dot" style="background:#28c840"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;margin-left:8px">buddeshar@developer: ~/expert</span></div>
+<div class="term-body">
+<span class="green">$ whoami</span><br>buddeshar_majhi — Developer & AI Engineer<br>
+<span class="green">$ python build_agent.py</span><br><span class="yellow">✓</span> LangGraph Agent Loaded<br><span class="yellow">✓</span> RAG Pipeline Connected<br><span class="yellow">✓</span> UiPath Bot: <span class="cyan">70% work automated</span><br>
+<span class="green">$ status</span> <span class="cyan">OPEN_TO_WORK • IMMEDIATE_JOINER</span> <span class="cursor-blink"></span>
 </div>
+</div>
+<div class="stats"><div class="stat"><b>678</b><span>Followers</span></div><div class="stat"><b>500+</b><span>Connections</span></div><div class="stat"><b>350+</b><span>DSA Solved</span></div><div class="stat"><b>13+</b><span>Certifications</span></div><div class="stat"><b>70%+</b><span>Automated</span></div></div>
+</div>
+
+<div>
+<div class="photo-wrap"><div class="photo-box"><img src="photo.jpg" alt="Buddeshar Majhi"></div><div class="photo-badge">✅ Buddeshar Majhi • Developer</div><div class="photo-badge2">💼 Working Professional</div></div>
+<div class="stack-box"><b>⚡ TOP TECH STACK — EXPERT LEVEL</b><div class="stack-row"><span>Java</span><span>Python</span><span>LangGraph</span><span>RAG</span><span>GenAI</span><span>UiPath</span><span>C# .NET</span><span>Spring Boot</span><span>SQL</span><span>REST API</span></div><p style="color:#94a3b8;font-size:12.5px;margin-top:10px">✓ Production Apps • ✓ Real Clients • ✓ 2+ Yrs Experience</p></div>
+</div>
+</div>
+
+<div class="ticker"><div class="ticker-track"><span><b>BUDDESHAR DEVELOPER</b> • TOP TECHNICAL EXPERT • AGENTIC AI • GENAI • RAG • LANGGRAPH • UIPATH RPA • JAVA • PYTHON • &nbsp;</span><span><b>BUDDESHAR DEVELOPER</b> • TOP TECHNICAL EXPERT • AGENTIC AI • GENAI • RAG • LANGGRAPH • UIPATH RPA • JAVA • PYTHON • &nbsp;</span></div></div>
+
+<section id="about"><p class="label">01 — ABOUT • EXPERT PROFILE</p><h2>Working Professional.<br><i>Not just a student.</i></h2><p class="sub">2+ Years Real Industry Experience. Founder <b style="color:#fff">KromaStack Digital</b> • Ex - Five Splash Infotech • Google Student Ambassador. Deep depth, clean code, production mindset.</p>
+<div class="grid">
+<div class="card"><h3>🤖 Agentic AI — Expert</h3><p>LangGraph, Multi-Agent Workflows, Tool-Calling Agents. Agents that think, plan & act — production-ready.</p><span class="tag">LangGraph</span><span class="tag">Expert</span></div>
+<div class="card"><h3>✨ GenAI & RAG — Expert</h3><p>RAG Pipelines, Vector DB, Embeddings, Prompt Engineering with Gemini. Real LLM apps.</p><span class="tag">RAG</span><span class="tag">GenAI</span></div>
+<div class="card"><h3>⚙️ UiPath RPA — Expert</h3><p>UiPath Bots, REFramework, Orchestrator. 70%+ manual work reduced for clients.</p><span class="tag">UiPath</span><span class="tag">RPA</span></div>
+<div class="card"><h3>💻 Backend / SDE — Expert</h3><p>Java, Python, C# .NET, SQL, REST APIs, Spring Boot. Clean, scalable architecture.</p><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
+<div class="card"><h3>🌐 Full-Stack + Design</h3><p>React, Node.js + Graphic Design. 100+ design projects, premium UI/UX.</p><span class="tag">React</span><span class="tag">Design</span></div>
+<div class="card"><h3>📊 Data + IT Support</h3><p>Data Analyst, Networking, IT Support. 99% uptime, 95%+ SLA, 35% downtime cut.</p><span class="tag">SQL</span><span class="tag">IT Support</span></div>
+</div></section>
+
+<section id="experience"><p class="label">02 — EXPERIENCE • EXPERT JOURNEY</p><h2>Real Industry <i>Experience.</i></h2><div class="timeline">
+<div class="t-item"><b>Google Student Ambassador • Google • Nov 2026 - Present</b><p>Represent Google Gemini AI at RVSCET Jamshedpur. Workshops, hands-on sessions. Selected by Ping Digital Broadcast.</p></div>
+<div class="t-item"><b>MyGov Campus Ambassador • Govt of India • Oct - Nov 2026</b><p>Promoting MyGov initiatives, citizen engagement, campus activities.</p></div>
+<div class="t-item"><b>Associate SHT Queue & Automation Developer • FiveS Digital • Apr - Sep 2026</b><p>Java, Python, React, Node.js, SQL. Performance +30%, Bugs -25%, 3+ projects. 95%+ SLA.</p></div>
+<div class="t-item"><b>Founder • KromaStack Digital</b><p>Websites & digital solutions for businesses. Real client projects.</p></div>
+<div class="t-item"><b>IT Specialist & Graphic Designer • JAIDEV ENTERPRISES • Apr 2023 - Feb 2026 • 2yr 11mo</b><p>99% uptime, 35% downtime reduced, 50% engagement up, 100+ designs.</p></div>
+</div></section>
+
+<section id="work"><p class="label">03 — WORK • PROOF</p><h2>Projects That <i>Prove It.</i></h2><div class="grid2">
+<div class="card"><h3>🤖 Agentic AI System</h3><p>LangGraph Multi-Agent workflows that automate real work.</p><span class="tag">LangGraph</span><span class="tag">Python</span></div>
+<div class="card"><h3>📚 RAG Pipeline</h3><p>Chat with docs using RAG + Vector DB + Gemini.</p><span class="tag">RAG</span><span class="tag">Gemini</span></div>
+<div class="card"><h3>⚙️ UiPath RPA Bot</h3><p>REFramework bots. 70%+ manual work reduced.</p><span class="tag">UiPath</span><span class="tag">RPA</span></div>
+<div class="card"><h3>🌐 KromaStack Websites</h3><p>Client websites - fast, responsive, SEO-friendly.</p><span class="tag">Web Dev</span></div>
+</div></section>
+
+<section id="cert"><p class="label">04 — CERTIFICATIONS • 13+ • VERIFIED</p><h2>Certified. Verified. <i>Job-Ready.</i></h2><div class="grid">
+<div class="card"><h3>🏆 HackerRank - Software Engineer</h3><p><b style="color:#fff">ID: 401CDBE7943D</b> | 04 Nov 2026<br>DSA, Java/Python, SQL, REST API</p></div>
+<div class="card"><h3>🏆 HackerRank - Software Engineer Intern</h3><p><b style="color:#fff">ID: 50959D042399</b><br>Programming, Logic, DSA, SQL</p></div>
+<div class="card"><h3>🤖 UiPath Automation Developer Associate</h3><p>Studio, REFramework, Orchestrator, Queues</p></div>
+<div class="card"><h3>☕ Java - HackerRank</h3><p><b style="color:#fff">ID: A704BFF2BA37</b><br>OOP, Collections</p></div>
+<div class="card"><h3>🐍 Python - HackerRank</h3><p><b style="color:#fff">ID: 93FDB41E0B9A</b><br>Clean Code, Data Types</p></div>
+<div class="card"><h3>🌐 Cisco Networking Basics</h3><p><b style="color:#fff">ID: fdda5356-5d8e-4a24-840c-7c8e03958720</b><br>OSI, TCP/IP, Subnetting</p></div>
+</div></section>
+
+<section id="contact"><div class="contact"><p style="letter-spacing:2px;font-size:12px">LET'S WORK TOGETHER • TOP TECHNICAL EXPERT</p><h2 style="color:#fff">Buddeshar Majhi — Let's Build the Future.</h2><p style="margin:10px 0 20px;color:#e0e7ff">SDE | AI Engineer | Automation | RPA | Backend • Immediate Joiner • Remote / Jamshedpur</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="https://www.linkedin.com/in/buddeshar" style="background:#fff;color:#000;padding:14px 26px;border-radius:100px;font-weight:800;font-family:'Sora',sans-serif">Connect on LinkedIn →</a><a href="mailto:buddesharmajhi@gmail.com" style="background:rgba(255,255,255,.15);color:#fff;padding:14px 26px;border-radius:100px;font-weight:700;border:1px solid rgba(255,255,255,.35)">buddesharmajhi@gmail.com</a></div><p style="margin-top:14px;font-size:13.5px">📍 Jamshedpur, Jharkhand, India | 🔗 linkedin.com/in/buddeshar | 678 Followers • 500+ Connections</p></div></section>
+<footer>© 2026 Buddeshar Majhi — Buddeshar Developer • Top Technical Expert • B.Tech CSE @ RVSCET • Google Student Ambassador • Jamshedpur, India 🇮🇳</footer>
 <script>
-async function loadData(){
-  try{
-    const res = await fetch('data.json?t=' + Date.now());
-    const d = await res.json();
-    document.querySelectorAll('[data-auto="name"]').forEach(e=>e.textContent=d.name);
-    document.querySelectorAll('[data-auto="role"]').forEach(e=>e.textContent=d.role);
-    document.querySelectorAll('[data-auto="location"]').forEach(e=>e.textContent=d.location);
-    document.querySelectorAll('[data-auto="headline"]').forEach(e=>e.textContent=d.headline);
-    document.querySelectorAll('[data-auto="bio"]').forEach(e=>e.textContent=d.bio);
-    document.querySelectorAll('[data-auto="followers"]').forEach(e=>e.textContent=d.followers);
-    document.querySelectorAll('[data-auto="connections"]').forEach(e=>e.textContent=d.connections);
-    document.querySelectorAll('[data-auto="dsa"]').forEach(e=>e.textContent=d.dsa);
-    document.querySelectorAll('[data-auto="certs"]').forEach(e=>e.textContent=d.certifications);
-    document.querySelectorAll('[data-auto="status"]').forEach(e=>e.textContent=d.status);
-    document.querySelectorAll('[data-auto="latest"]').forEach(e=>e.textContent=d.latestPost);
-    document.querySelectorAll('[data-auto="updated"]').forEach(e=>e.textContent='Last Updated: '+d.updatedOn);
-    document.querySelectorAll('[data-auto="email"]').forEach(e=>{e.textContent='📧 '+d.email; e.href='mailto:'+d.email});
-    document.querySelectorAll('[data-auto="linkedin"]').forEach(e=>e.href=d.linkedin);
-  }catch(err){}
-}
-loadData();
-setInterval(loadData, 30000);
+const canvas=document.getElementById('bg');const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);const renderer=new THREE.WebGLRenderer({canvas,alpha:true});renderer.setSize(innerWidth,innerHeight);
+function makeParticles(count,color,size,op){const g=new THREE.BufferGeometry();const p=new Float32Array(count*3);for(let i=0;i<count*3;i++){p[i]=(Math.random()-0.5)*30}g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.PointsMaterial({color,size,transparent:true,opacity:op});const pts=new THREE.Points(g,m);scene.add(pts);return pts}
+const p1=makeParticles(700,0x6366f1,0.12,0.85);const p2=makeParticles(500,0x22d3ee,0.09,0.75);const p3=makeParticles(300,0xf472b6,0.08,0.7);
+const torus=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.05,16,100),new THREE.MeshBasicMaterial({color:0x6366f1,wireframe:true,transparent:true,opacity:0.35}));torus.position.set(6,2,-2);scene.add(torus);
+const sphere=new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,0),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.4}));sphere.position.set(-6,-2,0);scene.add(sphere);
+camera.position.z=9;let mx=0,my=0;document.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-0.5)*2;my=(e.clientY/innerHeight-0.5)*2});
+function anim(){requestAnimationFrame(anim);p1.rotation.y+=0.0022;p2.rotation.y-=0.0018;p3.rotation.y+=0.0028;torus.rotation.x+=0.008;torus.rotation.y+=0.01;sphere.rotation.x+=0.007;sphere.rotation.y+=0.009;camera.position.x+=(mx*0.8-camera.position.x)*0.03;camera.position.y+=(-my*0.8-camera.position.y)*0.03;camera.lookAt(0,0,0);renderer.render(scene,camera)}anim();
+const cur=document.getElementById('cursor');const dot=document.getElementById('cursor-dot');document.addEventListener('mousemove',e=>{cur.style.left=e.clientX-13+'px';cur.style.top=e.clientY-13+'px';dot.style.left=e.clientX-3+'px';dot.style.top=e.clientY-3+'px'});
 </script>
 </body>
 </html>
