@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buddeshar Majhi | Developer & AI Engineer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0f172a;color:white;text-align:center;padding:20px}
+.card{max-width:600px;margin:30px auto;background:#1e293b;padding:30px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:4px solid #38bdf8;margin-bottom:15px}
+h1{font-size:28px} .role{color:#38bdf8;font-weight:700;margin:8px 0}
+.badge{background:#22c55e;padding:6px 14px;border-radius:20px;font-size:13px;display:inline-block;margin:10px 0}
+.box{background:#0f172a;padding:15px;border-radius:12px;margin:15px 0;text-align:left}
+.stats{display:flex;justify-content:space-around;margin:15px 0}
+.stats b{font-size:22px;color:#38bdf8;display:block}
+.btn{display:block;background:#38bdf8;color:#000;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin:10px 0}
+.btn2{background:white}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="photo.jpg" alt="Buddeshar Majhi">
+  <h1 data-auto="name">Buddeshar Majhi</h1>
+  <p class="role" data-auto="role">Developer & AI Engineer</p>
+  <p data-auto="location">📍 Jamshedpur, Jharkhand, India</p>
+  <div class="badge" data-auto="status">Open to Work • Immediate Joiner</div>
+  <div class="box">
+    <b>🚀 Latest:</b> <span data-auto="latest">Selected as Google Student Ambassador 🚀</span><br><br>
+    <b>💡 About:</b> <span data-auto="bio">I build AI systems that save time and solve real business problems.</span><br><br>
+    <b>📌 Headline:</b> <span data-auto="headline">B.Tech CSE @ RVSCET JSR | Google Student Ambassador @ Google</span>
+  </div>
+  <div class="stats">
+    <div><b data-auto="followers">678</b><small>Followers</small></div>
+    <div><b data-auto="connections">500+</b><small>Connections</small></div>
+    <div><b data-auto="dsa">350+</b><small>DSA</small></div>
+    <div><b data-auto="certs">13+</b><small>Certs</small></div>
+  </div>
+  <a class="btn" data-auto="linkedin" href="https://www.linkedin.com/in/buddeshar" target="_blank">Connect on LinkedIn ↗</a>
+  <a class="btn btn2" data-auto="email" href="mailto:buddesharmajhi@gmail.com">📧 Email Me</a>
+  <p style="margin-top:15px"><small data-auto="updated">Last Updated: 28 Nov 2026</small></p>
+</div>
+<script>
+async function loadData(){
+  try{
+    const res = await fetch('data.json?t=' + Date.now());
+    const d = await res.json();
+    document.querySelectorAll('[data-auto="name"]').forEach(e=>e.textContent=d.name);
+    document.querySelectorAll('[data-auto="role"]').forEach(e=>e.textContent=d.role);
+    document.querySelectorAll('[data-auto="location"]').forEach(e=>e.textContent=d.location);
+    document.querySelectorAll('[data-auto="headline"]').forEach(e=>e.textContent=d.headline);
+    document.querySelectorAll('[data-auto="bio"]').forEach(e=>e.textContent=d.bio);
+    document.querySelectorAll('[data-auto="followers"]').forEach(e=>e.textContent=d.followers);
+    document.querySelectorAll('[data-auto="connections"]').forEach(e=>e.textContent=d.connections);
+    document.querySelectorAll('[data-auto="dsa"]').forEach(e=>e.textContent=d.dsa);
+    document.querySelectorAll('[data-auto="certs"]').forEach(e=>e.textContent=d.certifications);
+    document.querySelectorAll('[data-auto="status"]').forEach(e=>e.textContent=d.status);
+    document.querySelectorAll('[data-auto="latest"]').forEach(e=>e.textContent=d.latestPost);
+    document.querySelectorAll('[data-auto="updated"]').forEach(e=>e.textContent='Last Updated: '+d.updatedOn);
+    document.querySelectorAll('[data-auto="email"]').forEach(e=>{e.textContent='📧 '+d.email; e.href='mailto:'+d.email});
+    document.querySelectorAll('[data-auto="linkedin"]').forEach(e=>e.href=d.linkedin);
+  }catch(err){}
+}
+loadData();
+setInterval(loadData, 30000);
+</script>
+</body>
+</html>
